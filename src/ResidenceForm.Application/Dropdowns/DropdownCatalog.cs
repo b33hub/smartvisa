@@ -25,7 +25,7 @@ public sealed class DropdownCatalog : IDropdownCatalog
             {
                 options = options.OrderBy(o => o.English ?? "~" + o.Arabic, StringComparer.OrdinalIgnoreCase).ToList();
             }
-            _optionsByField[field] = options;
+            _optionsByField[field] = DropdownOption.Distinguish(options);
         }
     }
 

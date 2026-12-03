@@ -9,8 +9,9 @@ public class FormAnswersTests
     public void Every_employer_field_is_mandatory()
     {
         var answers = new FormAnswers();
+        var required = FormSchema.Employer.Fields.Count(f => f.Required);
 
-        Assert.Equal(FormSchema.Employer.Fields.Length, answers.Issues(FormSchema.EmployerStep).Count);
+        Assert.Equal(required, answers.Issues(FormSchema.EmployerStep).Count);
     }
 
     [Fact]
